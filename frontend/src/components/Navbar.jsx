@@ -1,42 +1,75 @@
-import React, { useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useContext, useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
-import { BookOpen, LogOut, LayoutDashboard, ListTodo } from 'lucide-react';
+import {
+  BookOpen,
+  LayoutDashboard,
+  ListTodo,
+  CheckSquare,
+  Settings,
+  LogOut,
+  LogIn,
+  UserPlus,
+  Menu,
+  X,
+} from 'lucide-react';
 
 const Navbar = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
+  const location = useLocation();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    navigate('/welcome');
   };
+
+  const navItems = [
+    { to: '/', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/subjects', label: 'Subjects', icon: ListTodo },
+    { to: '/tasks', label: 'Tasks', icon: CheckSquare },
+    { to: '/settings', label: 'Settings', icon: Settings },
+  ];
 
   return (
     <nav className="navbar">
-      <Link to="/" className="nav-brand">
+      <Link to="/" className="nav-brand" onClick={() => setMenuOpen(false)}>
         <BookOpen className="text-primary" />
         Smart Planner
       </Link>
-      
-      <div className="nav-links">
-        {user ? (
-          <>
-            <Link to="/" className="nav-link flex items-center gap-1">
-              <LayoutDashboard size={18} /> Dashboard
-            </Link>
-            <Link to="/subjects" className="nav-link flex items-center gap-1">
-              <ListTodo size={18} /> Subjects
-            </Link>
-            <button onClick={handleLogout} className="btn btn-secondary flex items-center gap-1" style={{ padding: '0.4rem 0.8rem' }}>
-              <LogOut size={16} /> Logout
-            </button>
-          </>
-        ) : (
-          <>
-            <Link to="/login" className="nav-link">Login</Link>
-            <Link to="/register" className="btn btn-primary">Sign Up</Link>
-          </>
+
+      <button className="nav-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+        {menuOpen ? <X size={22} /> : <Menu size={22} />}
+      </button>
+
+      <div className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
+        {navItems.map(({ to, label, icon: Icon }) => (
+          <Link
+            key={to}
+            to={to}
+            className={`nav-link ${location.pathname === to ? 'nav-link--active' : ''}`}
+            onClick={() => setMenuOpen(false)}
+          >
+            <Icon size={18} /> {label}
+          </Link>
+        ))}
+
+        {user && (
+          <div className="nav-user">
+            <span className="user-badge">
+              {user.isGuest ? 'Guest' : user.name?.split(' ')[0]}
+            </span>
+            {user.isGuest ? (
+              <Link to="/register" className="btn btn-primary btn-sm" onClick={() => setMenuOpen(false)}>
+                <UserPlus size={14} /> Sign Up
+              </Link>
+            ) : (
+              <button onClick={handleLogout} className="btn btn-secondary btn-sm">
+                <LogOut size={14} /> Logout
+              </button>
+            )}
+          </div>
         )}
       </div>
     </nav>

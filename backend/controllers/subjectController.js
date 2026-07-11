@@ -28,16 +28,18 @@ exports.addSubject = async (req, res) => {
 exports.updateSubject = async (req, res) => {
   try {
     const { id } = req.params;
-    const { completedHours } = req.body;
-    
+    const { name, deadline, difficulty, estimatedHours, completedHours } = req.body;
+
     const subject = await Subject.findOne({ where: { id, userId: req.user.id } });
     if (!subject) {
       return res.status(404).json({ message: 'Subject not found' });
     }
 
-    if (completedHours !== undefined) {
-      subject.completedHours = completedHours;
-    }
+    if (name !== undefined) subject.name = name;
+    if (deadline !== undefined) subject.deadline = deadline;
+    if (difficulty !== undefined) subject.difficulty = difficulty;
+    if (estimatedHours !== undefined) subject.estimatedHours = estimatedHours;
+    if (completedHours !== undefined) subject.completedHours = completedHours;
 
     await subject.save();
     res.json(subject);
