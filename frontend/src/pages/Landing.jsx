@@ -73,13 +73,16 @@ const Landing = () => {
       </div>
 
       <div className="landing-features">
-        {features.map(({ icon: Icon, title, desc }) => (
-          <div key={title} className="glass-panel landing-feature-card">
-            <Icon className="text-primary" size={28} />
-            <h3>{title}</h3>
-            <p>{desc}</p>
-          </div>
-        ))}
+        {features.map((feature) => {
+          const Icon = feature.icon;
+          return (
+            <div key={feature.title} className="glass-panel landing-feature-card">
+              <Icon className="text-primary" size={28} />
+              <h3>{feature.title}</h3>
+              <p>{feature.desc}</p>
+            </div>
+          );
+        })}
       </div>
 
       <div className="landing-steps glass-panel">

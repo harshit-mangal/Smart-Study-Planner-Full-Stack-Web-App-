@@ -60,13 +60,20 @@ function calculatePriority(subject, now = new Date()) {
 function chunkHours(hours, maxChunk = MAX_SESSION_HOURS) {
   const chunks = [];
   let left = hours;
-  while (left > 0) {
+  while (left > 0.01) {
     const chunk = Math.min(left, maxChunk);
     if (chunk < MIN_SESSION_HOURS && left > MIN_SESSION_HOURS) {
       chunks.push(MIN_SESSION_HOURS);
       left -= MIN_SESSION_HOURS;
     } else {
-      chunks.push(Math.round(chunk * 2) / 2);
+      const rounded = Math.round(chunk * 2) / 2;
+      if (rounded >= MIN_SESSION_HOURS) {
+        chunks.push(rounded);
+      } else if (chunks.length > 0) {
+        chunks[chunks.length - 1] += rounded;
+      } else {
+        chunks.push(MIN_SESSION_HOURS);
+      }
       left -= chunk;
     }
   }
@@ -205,6 +212,7 @@ function buildStats(subjects, sessions) {
   const totalCompleted = subjects.reduce((s, sub) => s + sub.completedHours, 0);
   const progressPercent = totalEstimated > 0 ? (totalCompleted / totalEstimated) * 100 : 0;
 
+  const now = new Date();
   const today = toDateString(now);
   const todaySessions = sessions.filter((s) => s.date === today);
   const todayHours = todaySessions.reduce((s, sess) => s + sess.allocatedHours, 0);

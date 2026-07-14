@@ -8,10 +8,6 @@ const Tasks = () => {
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchTasks();
-  }, []);
-
   const fetchTasks = async () => {
     try {
       const res = await api.get('/tasks');
@@ -22,6 +18,11 @@ const Tasks = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    fetchTasks();
+  }, []);
 
   const handleCreateTask = async (e) => {
     e.preventDefault();

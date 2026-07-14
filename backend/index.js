@@ -24,7 +24,7 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/stats', statsRoutes);
 
 // Database Sync and Server Start
-sequelize.sync({ alter: true })
+sequelize.sync()
   .then(() => {
     console.log('Database synced successfully');
     app.listen(PORT, () => {

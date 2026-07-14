@@ -42,18 +42,20 @@ const Navbar = () => {
       <button className="nav-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
         {menuOpen ? <X size={22} /> : <Menu size={22} />}
       </button>
-
       <div className={`nav-links ${menuOpen ? 'nav-links--open' : ''}`}>
-        {navItems.map(({ to, label, icon: Icon }) => (
-          <Link
-            key={to}
-            to={to}
-            className={`nav-link ${location.pathname === to ? 'nav-link--active' : ''}`}
-            onClick={() => setMenuOpen(false)}
-          >
-            <Icon size={18} /> {label}
-          </Link>
-        ))}
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`nav-link ${location.pathname === item.to ? 'nav-link--active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              <Icon size={18} /> {item.label}
+            </Link>
+          );
+        })}
 
         {user && (
           <div className="nav-user">

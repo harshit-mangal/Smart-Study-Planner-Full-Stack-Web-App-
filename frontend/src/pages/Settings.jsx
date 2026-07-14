@@ -16,6 +16,7 @@ const Settings = () => {
 
   useEffect(() => {
     if (user) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setForm({
         name: user.name || '',
         hoursPerDay: user.hoursPerDay ?? 4,

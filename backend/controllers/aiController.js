@@ -44,13 +44,13 @@ exports.generateSchedule = async (req, res) => {
       startDate: now,
     });
 
-    for (const session of generatedSessions) {
-      await StudySession.create({
+    await StudySession.bulkCreate(
+      generatedSessions.map((session) => ({
         date: session.date,
         allocatedHours: session.allocatedHours,
         subjectId: session.subjectId,
-      });
-    }
+      }))
+    );
 
     const insights = generateInsights(subjects, generatedSessions);
 
